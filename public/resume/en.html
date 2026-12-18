@@ -13,6 +13,7 @@
       --text-font-size: 16px;
       --text-font-family: var(--text-default-font-family);
       --line-height: 1.5;
+      --accent-color: #1F4E79;
     }
 
     /* Modified from: https://www.joshwcomeau.com/css/custom-css-reset/ */
@@ -242,11 +243,558 @@
       }
     }
   </style>
-<style>.resume-lang-switch{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:16px;font-size:0.9rem;color:#555}.resume-lang-switch a{color:inherit;text-decoration:underline;text-underline-offset:3px}.resume-lang-switch .active{font-weight:600;color:#000}@media print{.resume-lang-switch{display:none!important}}</style>
+<style id="resume-enhanced-theme">
+  :root {
+    --bg-canvas: #f7f7f5;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f4f7fa;
+    --bg-pill: #eef2f6;
+    --border-color: #e2e8f0;
+    --border-accent: rgba(31, 78, 121, 0.24);
+    --accent-color: #1F4E79;
+    --accent-hover: #163a5a;
+    --accent-ink: #ffffff;
+    --text-color-primary: #111827;
+    --text-color-secondary: #374151;
+    --text-color-muted: #6b7280;
+    --shadow-card: 0 4px 24px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-canvas: #111315;
+      --bg-surface: #181b1f;
+      --bg-subtle: #1e242b;
+      --bg-pill: #252c35;
+      --border-color: #2c333c;
+      --border-accent: rgba(124, 180, 232, 0.35);
+      --accent-color: #7cb4e8;
+      --accent-hover: #9bc8f0;
+      --accent-ink: #0f172a;
+      --text-color-primary: #eceff1;
+      --text-color-secondary: #cbd5e1;
+      --text-color-muted: #94a3b8;
+      --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    padding: 24px 16px 48px;
+    color-scheme: light dark;
+  }
+
+  body {
+    background-color: var(--bg-surface);
+    color: var(--text-color-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 44px 44px;
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--accent-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    counter-reset: resume-sec;
+    line-height: 1.62;
+  }
+
+  /* Top utility bar: back to blog + language switch pills */
+  .resume-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+  }
+
+  .resume-back-link {
+    color: var(--text-color-muted);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 4px 8px;
+    margin-left: -8px;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .resume-back-link:hover {
+    color: var(--accent-color);
+    background-color: var(--bg-subtle);
+  }
+
+  .resume-lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background-color: var(--bg-pill);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+  }
+
+  .resume-lang-switch a,
+  .resume-lang-switch .active {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .resume-lang-switch a {
+    color: var(--text-color-secondary);
+    font-weight: 500;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .resume-lang-switch a:hover {
+    color: var(--accent-color);
+  }
+
+  .resume-lang-switch .active {
+    background-color: var(--accent-color);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  /* Header: strong 3-tier visual hierarchy */
+  .resume-header {
+    text-align: left;
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .resume-name {
+    font-size: 2.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text-color-primary);
+    margin-bottom: 6px;
+  }
+
+  .resume-headline {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .resume-contact-info {
+    justify-content: flex-start;
+    column-gap: 18px;
+    row-gap: 6px;
+    margin-top: 4px;
+    font-size: 0.87rem;
+    color: var(--text-color-muted);
+  }
+
+  .resume-profiles-info {
+    margin-top: 6px;
+  }
+
+  .resume-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .resume-contact-icon {
+    margin-right: 0;
+    font-size: 0.9em;
+    opacity: 0.85;
+  }
+
+  .resume-contact-label {
+    margin-right: 0;
+    font-weight: 600;
+    color: var(--text-color-secondary);
+  }
+
+  .resume-contact-link {
+    color: var(--text-color-secondary);
+    text-decoration-color: var(--border-color);
+  }
+
+  .resume-contact-link:hover {
+    color: var(--accent-color);
+    text-decoration-color: var(--accent-color);
+  }
+
+  /* Sections with left accent bar and numeric index */
+  .resume-section {
+    margin-bottom: 30px;
+  }
+
+  .resume-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    counter-increment: resume-sec;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    padding: 0 0 8px 12px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--accent-color);
+    border-bottom: 1px solid var(--border-color);
+    letter-spacing: 0.02em;
+  }
+
+  html[lang="en"] .resume-section-title {
+    text-transform: uppercase;
+    font-size: 1.02rem;
+    letter-spacing: 0.06em;
+  }
+
+  .resume-section-title::before {
+    content: "0" counter(resume-sec);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-color-muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  /* Summary tinted callout card */
+  .resume-summary-content {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-accent);
+    border-radius: 8px;
+    padding: 16px 20px 10px;
+    font-size: 0.92rem;
+    color: var(--text-color-secondary);
+  }
+
+  .resume-summary-content ul {
+    padding-left: 18px;
+    list-style-type: disc;
+  }
+
+  .resume-summary-content li {
+    margin-bottom: 8px;
+  }
+
+  .resume-summary-content li:last-child {
+    margin-bottom: 0;
+  }
+
+  .resume-summary-content strong {
+    color: var(--text-color-primary);
+    font-weight: 600;
+  }
+
+  .resume-summary-content p {
+    margin-bottom: 6px;
+  }
+
+  /* Skills compact two-column matrix (hide redundant proficiency label) */
+  .resume-skill-item {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 8px 16px;
+    align-items: start;
+    padding: 8px 0;
+    margin-bottom: 0;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  html[lang="en"] .resume-skill-item {
+    grid-template-columns: 156px 1fr;
+  }
+
+  .resume-skill-item:first-child {
+    padding-top: 2px;
+  }
+
+  .resume-skill-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .resume-skill-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    padding-top: 3px;
+  }
+
+  .resume-skill-level {
+    display: none;
+  }
+
+  /* Tag pills shared across skills, work, and open source */
+  .resume-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0;
+  }
+
+  .resume-entry > .resume-tag-list {
+    margin-top: 10px;
+  }
+
+  .resume-tag {
+    display: inline-block;
+    font-size: 0.77rem;
+    line-height: 1.35;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background-color: var(--bg-pill);
+    color: var(--text-color-secondary);
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+
+  .resume-skill-item .resume-tag {
+    font-size: 0.8rem;
+    color: var(--text-color-primary);
+    background-color: var(--bg-subtle);
+    border-color: var(--border-accent);
+  }
+
+  /* Entries (work, projects, education) with left guide line */
+  .resume-entry {
+    padding-left: 16px;
+    border-left: 2.5px solid var(--border-accent);
+    margin-bottom: 24px;
+    transition: border-color 0.15s ease;
+  }
+
+  .resume-entry:hover {
+    border-left-color: var(--accent-color);
+  }
+
+  .resume-entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .resume-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .resume-entry-title {
+    font-size: 1.03rem;
+    font-weight: 700;
+    color: var(--text-color-primary);
+    line-height: 1.35;
+    margin-bottom: 2px;
+  }
+
+  .resume-entry-title a {
+    color: var(--text-color-primary);
+    text-decoration-color: var(--border-accent);
+    text-underline-offset: 3px;
+  }
+
+  .resume-entry-title a:hover {
+    color: var(--accent-color);
+    text-decoration-color: var(--accent-color);
+  }
+
+  .resume-entry-organization,
+  .resume-entry-description {
+    font-size: 0.89rem;
+    font-weight: 500;
+    color: var(--accent-color);
+  }
+
+  .resume-entry-date {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-color-secondary);
+    background-color: var(--bg-pill);
+    border: 1px solid var(--border-color);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Project lead paragraph highlighted cleanly above bullets */
+  .resume-entry-summary > p {
+    background-color: var(--bg-subtle);
+    border-left: 3px solid var(--accent-color);
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0 12px;
+    font-size: 0.9rem;
+    color: var(--text-color-secondary);
+  }
+
+  .resume-entry-summary > p strong {
+    color: var(--text-color-primary);
+    font-weight: 600;
+  }
+
+  .resume-entry-summary ul,
+  .resume-entry-summary ol {
+    padding-left: 18px;
+    list-style-type: disc;
+    font-size: 0.9rem;
+    color: var(--text-color-secondary);
+  }
+
+  .resume-entry-summary li {
+    margin-bottom: 8px;
+  }
+
+  .resume-entry-summary li:last-child {
+    margin-bottom: 0;
+  }
+
+  .resume-entry-summary li p {
+    margin-bottom: 0;
+  }
+
+  .resume-entry-summary li strong {
+    color: var(--text-color-primary);
+    font-weight: 600;
+  }
+
+  /* Education compact card */
+  #education .resume-entry {
+    padding: 12px 16px;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+    border-radius: 0 8px 8px 0;
+  }
+
+  #education .resume-entry-header {
+    margin-bottom: 0;
+  }
+
+  /* Fallback styling for any untransformed labeled list */
+  .resume-labeled-list {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--text-color-muted);
+  }
+
+  .resume-labeled-list span {
+    font-weight: 600;
+    color: var(--text-color-secondary);
+  }
+
+  /* Footer */
+  .resume-footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    color: var(--text-color-muted);
+    text-align: center;
+  }
+
+  .resume-footer a {
+    color: var(--text-color-secondary);
+  }
+
+  /* Mobile layout */
+  @media (max-width: 640px) {
+    html {
+      padding: 0;
+    }
+
+    body {
+      border: none;
+      border-radius: 0;
+      border-top: 4px solid var(--accent-color);
+      box-shadow: none;
+      padding: 20px 18px 32px;
+    }
+
+    .resume-name {
+      font-size: 1.75rem;
+    }
+
+    .resume-contact-info {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .resume-skill-item,
+    html[lang="en"] .resume-skill-item {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 10px 0;
+    }
+
+    .resume-entry-header {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+
+  /* Clean print layout */
+  @media print {
+    html {
+      background: #ffffff;
+      padding: 0;
+    }
+
+    body {
+      background: #ffffff;
+      color: #111827;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      max-width: none;
+      padding: 0;
+      font-size: 11pt;
+    }
+
+    .resume-topbar,
+    .resume-footer {
+      display: none !important;
+    }
+
+    .resume-section {
+      margin-bottom: 18pt;
+    }
+
+    .resume-section-title,
+    .resume-entry-header {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .resume-summary-content,
+    .resume-skill-item,
+    .resume-entry {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .resume-tag {
+      border-color: #d1d5db;
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+  }
+</style>
 </head>
 
 <body>
-  <nav class="resume-lang-switch" aria-label="Language switch"><a href="./index.html" hreflang="zh-Hans">中文</a><span>/</span><span class="active">English</span></nav>
+  <div class="resume-topbar"><a class="resume-back-link" href="/">← Back to Blog</a><nav class="resume-lang-switch" aria-label="Language switch"><a href="./index.html" hreflang="zh-Hans">中文</a><span class="active">English</span></nav></div>
   <header class="resume-header">
     <h1 class="resume-name">Hongyuan Qin</h1>
     <p class="resume-headline">Full-Stack Software Engineer</p>
@@ -261,7 +809,7 @@
     </div>
   </header>
   <section class="resume-section" id="summary" data-section="summary">
-    <h2 class="resume-section-title">Basics</h2>
+    <h2 class="resume-section-title">Summary</h2>
     <div class="resume-section-content">
       <div class="resume-summary-content">
         <ul>
@@ -278,22 +826,49 @@
       </div>
     </div>
   </section>
-  <section class="resume-section" id="education" data-section="education">
-    <h2 class="resume-section-title">Education</h2>
+  <section class="resume-section" id="skills" data-section="skills">
+    <h2 class="resume-section-title">Skills</h2>
     <div class="resume-section-content">
-      <div class="resume-entry" id="education-1">
-        <div class="resume-entry-header">
-          <div>
-            <div class="resume-entry-title">Dalian Neusoft University of Information</div>
-            <div class="resume-entry-organization">Bachelor, Computer Science and Technology</div>
-          </div>
-          <div class="resume-entry-date">Sep 2022–Jun 2026</div>
+      <div class="resume-skill-item">
+        <div class="resume-skill-name">Frontend<span class="resume-skill-level">: Advanced</span></div>
+        <div>
+          <div class="resume-tag-list"><span class="resume-tag">Vue 3</span><span class="resume-tag">TypeScript</span><span class="resume-tag">uni-app</span><span class="resume-tag">Mini Program / H5</span></div>
+        </div>
+      </div>
+      <div class="resume-skill-item">
+        <div class="resume-skill-name">Backend<span class="resume-skill-level">: Advanced</span></div>
+        <div>
+          <div class="resume-tag-list"><span class="resume-tag">Java</span><span class="resume-tag">Spring Boot</span><span class="resume-tag">MyBatis-Plus</span><span class="resume-tag">RESTful API</span></div>
+        </div>
+      </div>
+      <div class="resume-skill-item">
+        <div class="resume-skill-name">Data / Storage<span class="resume-skill-level">: Advanced</span></div>
+        <div>
+          <div class="resume-tag-list"><span class="resume-tag">PostgreSQL</span><span class="resume-tag">pgvector</span><span class="resume-tag">MySQL</span><span class="resume-tag">Redis</span><span class="resume-tag">Neo4j</span></div>
+        </div>
+      </div>
+      <div class="resume-skill-item">
+        <div class="resume-skill-name">AI Applications<span class="resume-skill-level">: Advanced</span></div>
+        <div>
+          <div class="resume-tag-list"><span class="resume-tag">LangGraph</span><span class="resume-tag">RAG / GraphRAG</span><span class="resume-tag">Function Calling / MCP</span><span class="resume-tag">Agent Harness</span><span class="resume-tag">LLM-as-Judge</span><span class="resume-tag">SSE</span></div>
+        </div>
+      </div>
+      <div class="resume-skill-item">
+        <div class="resume-skill-name">Engineering<span class="resume-skill-level">: Advanced</span></div>
+        <div>
+          <div class="resume-tag-list"><span class="resume-tag">AI-Native Dev</span><span class="resume-tag">Cursor</span><span class="resume-tag">Claude Code</span><span class="resume-tag">Docker</span><span class="resume-tag">GitHub Actions (CI/CD)</span><span class="resume-tag">OpenAPI</span></div>
+        </div>
+      </div>
+      <div class="resume-skill-item">
+        <div class="resume-skill-name">WeChat Ecosystem<span class="resume-skill-level">: Advanced</span></div>
+        <div>
+          <div class="resume-tag-list"><span class="resume-tag">OAuth / QR Login</span><span class="resume-tag">WeChat Pay / Native</span><span class="resume-tag">Subscribe Messages</span><span class="resume-tag">WeChat CloudRun</span></div>
         </div>
       </div>
     </div>
   </section>
   <section class="resume-section" id="work" data-section="work">
-    <h2 class="resume-section-title">Work</h2>
+    <h2 class="resume-section-title">Experience</h2>
     <div class="resume-section-content">
       <div class="resume-entry" id="work-1">
         <div class="resume-entry-header">
@@ -320,7 +895,7 @@
             </li>
           </ul>
         </div>
-        <div class="resume-labeled-list"><span>Keywords</span>: Java, Spring Boot, MyBatis-Plus, PostgreSQL, pgvector, Neo4j, GraphRAG, LangGraph, Agent Harness, Function Calling / MCP, LLM-as-Judge, SSE, Docker</div>
+        <div class="resume-tag-list"><span class="resume-tag">Java</span><span class="resume-tag">Spring Boot</span><span class="resume-tag">MyBatis-Plus</span><span class="resume-tag">PostgreSQL</span><span class="resume-tag">pgvector</span><span class="resume-tag">Neo4j</span><span class="resume-tag">GraphRAG</span><span class="resume-tag">LangGraph</span><span class="resume-tag">Agent Harness</span><span class="resume-tag">Function Calling / MCP</span><span class="resume-tag">LLM-as-Judge</span><span class="resume-tag">SSE</span><span class="resume-tag">Docker</span></div>
       </div>
       <div class="resume-entry" id="work-2">
         <div class="resume-entry-header">
@@ -347,53 +922,12 @@
             </li>
           </ul>
         </div>
-        <div class="resume-labeled-list"><span>Keywords</span>: Vue 3, TypeScript, uni-app, Java, Spring Boot, MyBatis-Plus, MySQL, Redis, RAG, Function Calling, SSE, OpenAPI, GitHub Actions, WeChat CloudRun</div>
-      </div>
-    </div>
-  </section>
-  <section class="resume-section" id="skills" data-section="skills">
-    <h2 class="resume-section-title">Skills</h2>
-    <div class="resume-section-content">
-      <div class="resume-skill-item">
-        <div class="resume-skill-name">Frontend<span class="resume-skill-level">: Advanced</span></div>
-        <div>
-          <div class="resume-labeled-list"><span>Keywords</span>: Vue 3, TypeScript, uni-app, Mini Program / H5</div>
-        </div>
-      </div>
-      <div class="resume-skill-item">
-        <div class="resume-skill-name">Backend<span class="resume-skill-level">: Advanced</span></div>
-        <div>
-          <div class="resume-labeled-list"><span>Keywords</span>: Java, Spring Boot, MyBatis-Plus, RESTful API</div>
-        </div>
-      </div>
-      <div class="resume-skill-item">
-        <div class="resume-skill-name">Data / Storage<span class="resume-skill-level">: Advanced</span></div>
-        <div>
-          <div class="resume-labeled-list"><span>Keywords</span>: PostgreSQL, pgvector, MySQL, Redis, Neo4j</div>
-        </div>
-      </div>
-      <div class="resume-skill-item">
-        <div class="resume-skill-name">AI Applications<span class="resume-skill-level">: Advanced</span></div>
-        <div>
-          <div class="resume-labeled-list"><span>Keywords</span>: LangGraph, RAG / GraphRAG, Function Calling / MCP, Agent Harness, LLM-as-Judge, SSE</div>
-        </div>
-      </div>
-      <div class="resume-skill-item">
-        <div class="resume-skill-name">Engineering<span class="resume-skill-level">: Advanced</span></div>
-        <div>
-          <div class="resume-labeled-list"><span>Keywords</span>: AI-Native Dev, Cursor, Claude Code, Docker, GitHub Actions (CI/CD), OpenAPI</div>
-        </div>
-      </div>
-      <div class="resume-skill-item">
-        <div class="resume-skill-name">WeChat Ecosystem<span class="resume-skill-level">: Advanced</span></div>
-        <div>
-          <div class="resume-labeled-list"><span>Keywords</span>: OAuth / QR Login, WeChat Pay / Native, Subscribe Messages, WeChat CloudRun</div>
-        </div>
+        <div class="resume-tag-list"><span class="resume-tag">Vue 3</span><span class="resume-tag">TypeScript</span><span class="resume-tag">uni-app</span><span class="resume-tag">Java</span><span class="resume-tag">Spring Boot</span><span class="resume-tag">MyBatis-Plus</span><span class="resume-tag">MySQL</span><span class="resume-tag">Redis</span><span class="resume-tag">RAG</span><span class="resume-tag">Function Calling</span><span class="resume-tag">SSE</span><span class="resume-tag">OpenAPI</span><span class="resume-tag">GitHub Actions</span><span class="resume-tag">WeChat CloudRun</span></div>
       </div>
     </div>
   </section>
   <section class="resume-section" id="projects" data-section="projects">
-    <h2 class="resume-section-title">Projects</h2>
+    <h2 class="resume-section-title">Open Source</h2>
     <div class="resume-section-content">
       <div class="resume-entry" id="projects-1">
         <div class="resume-entry-header">
@@ -411,7 +945,7 @@
             </li>
           </ul>
         </div>
-        <div class="resume-labeled-list"><span>Keywords</span>: Go, 139Yun, OpenList, AList</div>
+        <div class="resume-tag-list"><span class="resume-tag">Go</span><span class="resume-tag">139Yun</span><span class="resume-tag">OpenList</span><span class="resume-tag">AList</span></div>
       </div>
       <div class="resume-entry" id="projects-2">
         <div class="resume-entry-header">
@@ -428,7 +962,21 @@
             </li>
           </ul>
         </div>
-        <div class="resume-labeled-list"><span>Keywords</span>: TypeScript, Lazy Loading, Bilibili-Evolved</div>
+        <div class="resume-tag-list"><span class="resume-tag">TypeScript</span><span class="resume-tag">Lazy Loading</span><span class="resume-tag">Bilibili-Evolved</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="resume-section" id="education" data-section="education">
+    <h2 class="resume-section-title">Education</h2>
+    <div class="resume-section-content">
+      <div class="resume-entry" id="education-1">
+        <div class="resume-entry-header">
+          <div>
+            <div class="resume-entry-title">Dalian Neusoft University of Information</div>
+            <div class="resume-entry-organization">Bachelor, Computer Science and Technology</div>
+          </div>
+          <div class="resume-entry-date">Sep 2022–Jun 2026</div>
+        </div>
       </div>
     </div>
   </section>
